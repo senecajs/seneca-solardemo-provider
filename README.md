@@ -143,6 +143,16 @@ with no server:
 `testopts` is passed straight to the SDK's test constructor; `entity`
 seeds the mock store. See `test/seed.js` for the shape.
 
+The tests run on the Node.js test runner (`node:test`) with
+`node:assert/strict`, on Node.js 24 or later (`.nvmrc` selects 24).
+`npm run build` compiles `src/` and the test messages, and `npm test`
+runs the tests:
+
+```sh
+npm run build
+npm test
+```
+
 ### Running against a server
 
 ```js
@@ -158,6 +168,9 @@ cd ../../voxgig-sdk/voxgig-solardemo-sdk/app && npm start
 
 Then `node test/live.js` reads from it, and `node test/quick.js` runs a
 full create/update/load/remove cycle.
+
+The `live` tests of `npm test` use the server at `SOLARDEMO_TEST_BASE`
+(default `http://localhost:8901`), and are skipped when it does not answer.
 
 
 ## Motivation
