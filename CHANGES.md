@@ -10,3 +10,4 @@ First entry of this change log. Earlier versions are on npm and in the git histo
 * `@seneca/maintain` moves from `dependencies` to `devDependencies`: only the tests use it, so applications no longer install it.
 * Node.js 24 or later (`engines.node` `>=24`).
 * The tests, scripts and examples load `@seneca/entity`, `@seneca/env` and `@seneca/provider` by full name and no longer load `promisify`.
+* The tests use `node:assert/strict` instead of the loose `node:assert`. The two `notEqual(..., undefined)` checks of the plugin and its doc module are null checks, which also refuse `null`, as the loose `notEqual` did. The 17 tests are the same. The repository has an `.nvmrc` that selects Node.js 24.

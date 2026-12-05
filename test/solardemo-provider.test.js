@@ -2,7 +2,7 @@
 'use strict'
 
 const { describe, it, before } = require('node:test')
-const assert = require('node:assert')
+const assert = require('node:assert/strict')
 
 const Seneca = require('seneca')
 
@@ -25,8 +25,8 @@ const LIVE_BASE = process.env.SOLARDEMO_TEST_BASE || 'http://localhost:8901'
 describe('solardemo-provider', () => {
 
   it('happy', async () => {
-    assert.notEqual(SolardemoProvider, undefined)
-    assert.notEqual(SolardemoProviderDoc, undefined)
+    assert.ok(null != SolardemoProvider)
+    assert.ok(null != SolardemoProviderDoc)
 
     const seneca = await makeSeneca()
 
